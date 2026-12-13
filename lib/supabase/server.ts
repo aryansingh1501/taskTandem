@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieMethodsServer } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
 export async function createClient() {
@@ -7,7 +7,7 @@ export async function createClient() {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
 
-  const cookieAdapter = {
+  const cookieAdapter: CookieMethodsServer = {
     getAll: () => cookieStore.getAll(),
     setAll(items) {
       try {
@@ -16,7 +16,7 @@ export async function createClient() {
         // Server components cannot write cookies.
       }
     },
-  } satisfies NonNullable<Parameters<typeof createServerClient>[2]["cookies"]>;
+  };
 
   return createServerClient(url, key, { cookies: cookieAdapter });
 }
