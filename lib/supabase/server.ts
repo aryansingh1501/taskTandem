@@ -7,9 +7,8 @@ export async function createClient() {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
   return createServerClient(url, key, {
-    cookies: { getAll: () => cookieStore.getAll(), setAll: (items) => {
+    cookies: { getAll: () => cookieStore.getAll(), setAll: (items: { name: string; value: string; options?: any }[]) => {
       try { items.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch { /* Server components cannot write cookies. */ }
     } },
   });
 }
-
