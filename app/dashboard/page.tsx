@@ -1,0 +1,5 @@
+import Link from "next/link";
+import {createClient} from "@/lib/supabase/server";
+import {EmptyCard} from "@/components/site";
+export default async function Dashboard(){const supabase=await createClient();const {data:{user}}=await supabase!.auth.getUser();const {data:profile}=await supabase!.from("profiles").select("display_name,role").eq("id",user!.id).single();return <><div className="eyebrow">YOUR WORKSPACE</div><h1 className="page-title">Hi{profile?.display_name?`, ${profile.display_name.split(" ")[0]}`:" there"}.</h1><p className="muted">A clear next step makes a difference.</p><div style={{margin:"30px 0"}}><EmptyCard title="Start with what you’re learning" body="Create a request and tell a peer what you want help understanding." cta="Create a request" href="/dashboard/requests"/></div><p className="status">Account role: {profile?.role||"student"} · Account: {user?.email}</p><Link href="/dashboard/expert" className="textlink">{profile?.role==="expert"?"Open expert workspace":"Apply to become an expert"} →</Link></>}
+
