@@ -1,0 +1,3 @@
+import { PageShell } from "@/components/site";
+export default function Experts(){return <PageShell><section className="page-hero"><div className="wrap"><div className="eyebrow">PEER EXPERT DIRECTORY</div><h1 className="page-title">Find a peer who knows the path.</h1><p>Profiles will appear as student experts complete onboarding and review. We only show real profiles and genuine verification status.</p></div></section><section className="section"><div className="wrap"><div className="empty-state"><h3>Expert profiles are opening soon</h3><p>We’re starting with the Greater Noida student community. Create a request and experts can respond as they join.</p></div></div></section></PageShell>}
+
