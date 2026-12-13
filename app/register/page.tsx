@@ -1,0 +1,8 @@
+"use client";
+import Link from "next/link";
+import {useActionState} from "react";
+import {signUp,type ActionState} from "@/app/actions";
+import {PageShell,IntegrityBox} from "@/components/site";
+const initial:ActionState={};
+export default function Register(){const [state,action,pending]=useActionState(signUp,initial);return <PageShell><section className="section"><div className="wrap" style={{maxWidth:650}}><div className="form-card"><div className="eyebrow">GET STARTED</div><h1 className="page-title">Join TaskTandem</h1><p className="muted">Create a student account or apply to guide your peers.</p><form action={action}><div className="field"><label htmlFor="name">Name</label><input id="name" name="name" required minLength={2} maxLength={100} autoComplete="name"/></div><div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" required autoComplete="email"/></div><div className="field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" minLength={8} required autoComplete="new-password"/></div><div className="field"><label htmlFor="role">I’m joining as</label><select id="role" name="role"><option value="student">Student</option><option value="expert">Expert applicant</option></select></div>{state.error&&<p role="alert" className="notice">{state.error}</p>}{state.success&&<p role="status" className="notice">{state.success}</p>}<button className="btn btn-dark" disabled={pending}>{pending?"Creating account…":"Create account"}</button></form><p className="muted">Already registered? <Link className="textlink" href="/login">Sign in</Link></p><IntegrityBox/></div></div></section></PageShell>}
+
