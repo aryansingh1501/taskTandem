@@ -1,0 +1,6 @@
+"use client";
+import {useState} from "react";
+import {PageShell} from "@/components/site";
+import {createClient} from "@/lib/supabase/browser";
+export default function ResetPassword(){const [message,setMessage]=useState("");async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const fd=new FormData(e.currentTarget);const supabase=createClient();if(!supabase){setMessage("Password reset is unavailable until Supabase is configured.");return}const {error}=await supabase.auth.resetPasswordForEmail(String(fd.get("email")),{redirectTo:`${location.origin}/reset-password`});setMessage(error?"Could not send a reset link. Check the email and try again.":"If an account exists for that email, a password reset link is on its way.");}return <PageShell><section className="section"><div className="wrap" style={{maxWidth:570}}><div className="form-card"><h1 className="page-title">Reset your password</h1><form onSubmit={submit}><div className="field"><label htmlFor="email">Account email</label><input id="email" name="email" type="email" required/></div><button className="btn btn-dark">Send reset link</button></form>{message&&<p role="status" className="notice">{message}</p>}</div></div></section></PageShell>}
+
